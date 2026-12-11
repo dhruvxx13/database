@@ -3,15 +3,15 @@
 
 $host = "localhost";
 $dbname = "hotel and restaurant";
-$username = "root";
-$password = "";
+$dbuser = "root";
+$dbpass = "";
 
 try {
 
     $conn = new PDO(
         "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password
+        $dbuser,
+        $dbpass
     );
 
     $conn->setAttribute(
@@ -27,8 +27,7 @@ try {
 } catch (PDOException $e) {
 
     error_log($e->getMessage());
-    die("Database connection failed.");
+
+    die("Database connection failed. Check db.php settings.");
 
 }
-
-?>
